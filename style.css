@@ -1,0 +1,377 @@
+/* ========================
+   Global Reset & Base
+======================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #e4e6eb;
+  background: #121212; /* true dark background */
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========================
+   Header
+======================== */
+header {
+  background: rgba(18, 18, 18, 0.85);
+  color: #f5f5f5;
+  padding: 1rem 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  background: #cda30c;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Navigation */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: #e4e6eb;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+}
+
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ========================
+   Hero Section (Gold Theme)
+======================== */
+.hero {
+  background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+  color: #f5f5f5;
+  padding: 150px 0 250px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at 20% 30%,
+      rgba(255, 215, 0, 0.15),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 80% 40%,
+      rgba(255, 223, 150, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(circle at 40% 75%, rgba(255, 180, 0, 0.1), transparent 60%);
+  opacity: 0.6;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: fadeInUp 1s ease;
+  background: linear-gradient(45deg, #ffd700, #ffb400);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin: 0 auto 2rem;
+  width: 700px;
+  color: #e2e2e2;
+  animation: fadeInUp 1s ease 0.2s both;
+}
+
+/* Gold themed button */
+.cta-button {
+  display: inline-block;
+  background: linear-gradient(45deg, #ffd700, #ffb400);
+  color: #1a1a1a;
+  padding: 15px 35px;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  animation: fadeInUp 1s ease 0.4s both;
+  box-shadow: 0 8px 25px rgba(255, 200, 0, 0.3);
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(45deg, #ffe066, #ffbf00);
+  box-shadow: 0 12px 35px rgba(255, 200, 0, 0.5);
+}
+
+/* ========================
+   Problem Section
+======================== */
+.problem {
+  padding: 100px 0;
+  background: #181818;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: #f1f1f1;
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.problem-card {
+  background: #1f1f1f;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  border-left: 5px solid #ff7eb3;
+}
+
+.problem-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.problem-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #ff7eb3;
+}
+
+/* ========================
+   Solution Section
+======================== */
+.solution {
+  padding: 100px 0;
+  background: #121212;
+}
+
+.solution-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 3rem;
+}
+
+.solution-card {
+  background: linear-gradient(135deg, #232323 0%, #2d2d2d 100%);
+  color: #f5f5f5;
+  padding: 2rem;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.solution-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.solution-card:hover::before {
+  top: -25%;
+  right: -25%;
+  width: 150px;
+  height: 150px;
+}
+
+.solution-card:hover {
+  transform: scale(1.04);
+}
+
+/* ========================
+   Market Analysis
+======================== */
+.market {
+  padding: 100px 0;
+  background: linear-gradient(45deg, #20232a 0%, #1c1f26 100%);
+  color: #f5f5f5;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.stat-number {
+  font-size: 3rem;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #65d6ce;
+}
+
+/* ========================
+   Lean Canvas
+======================== */
+.canvas {
+  padding: 100px 0;
+  background: #181818;
+}
+
+.canvas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.canvas-block {
+  background: #1f1f1f;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+  transition: all 0.3s ease;
+}
+
+.canvas-block:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+}
+
+.canvas-block h3 {
+  color: #65d6ce;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+/* ========================
+   Footer
+======================== */
+footer {
+  background: #101010;
+  color: #aaa;
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* ========================
+   Floating Action Button
+======================== */
+.fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(45deg, #ff7eb3, #65d6ce);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+}
+
+/* ========================
+   Animations
+======================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 1s ease;
+}
+
+/* ========================
+   Responsive
+======================== */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  .nav-links {
+    display: none;
+  }
+  .problem-grid,
+  .solution-grid {
+    grid-template-columns: 1fr;
+  }
+}
